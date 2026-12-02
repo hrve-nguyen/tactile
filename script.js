@@ -103,7 +103,6 @@ function setState(next) {
 }
 
 function setFrame(key) {
-  console.log("x cord: ", avatar_x, "y cord: ", avatar_y);
   step = (step + 1) % 2;
   avatar.style.setProperty("--img", `url(./assets/walk/${frames[key][step]})`);
 }
@@ -350,7 +349,7 @@ endArchiveButton.addEventListener("click", exitArchive);
 let hands = document.querySelector("#glove");
 let rubTarget = archiveImage;
 const progressFill = document.querySelector("#progress");
-const RUB_SECONDS = 10;
+const RUB_SECONDS = 3;
 
 let dragging = false;
 let handsX = 0,
@@ -536,7 +535,7 @@ function startFuture() {
 
 // sandbox
 
-const TOUCH_SECONDS = 10;
+const TOUCH_SECONDS = 3;
 
 const sandboxObjects = [
   {
@@ -648,3 +647,48 @@ function startEnding() {
   endText.style.display = "block";
   theEnd.style.display = "block";
 }
+
+//preloading all images
+
+const imageCache = [];
+
+function preload(src) {
+  const img = new Image();
+  img.src = src;
+  imageCache.push(img); // keep a reference so it isn't garbage collected
+  return img.decode().catch(() => {}); // decode now, ignore missing files
+}
+
+function preloadAll() {
+  const paths = [];
+
+  // walk frames
+  for (const key in frames)
+    frames[key].forEach((f) => paths.push(`./assets/walk/${f}`));
+
+  // room, desk, glove, hand, sandbox
+  paths.push(
+    "./assets/room.png",
+    "./assets/desk.png",
+    GLOVE,
+    HAND,
+    "./assets/sandbox.png",
+  );
+
+  for (const o of ["monkey", "card", "pillow", "clock", "jacket"])
+    paths.push(`./assets/${o}.png`);
+
+  // object frames 1-9
+  for (const o of ["monkey", "clock", "jacket", "pillow", "card"]) {
+    for (let i = 1; i <= 9; i++) paths.push(`./assets/${o}/${o}_${i}.png`);
+  }
+
+  // sandbox frames
+  for (const o of ["card", "monkey", "pillow"]) {
+    for (let i = 1; i <= 8; i++) paths.push(`./assets/sandbox_${o}/${i}.png`);
+  }
+
+  return Promise.all(paths.map(preload));
+}
+
+preloadAll();
