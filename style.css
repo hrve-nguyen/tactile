@@ -1,0 +1,253 @@
+:root {
+  --blue: #2c3754;
+  --yellow: #fff4b5;
+}
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--blue);
+}
+* {
+  font-family: Doto;
+  color: var(--yellow);
+}
+
+#scene {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: left top;
+}
+#background {
+  position: absolute;
+  inset: 0;
+  background-color: var(--blue);
+  display: none;
+  z-index: 200;
+}
+#room,
+#avatar,
+#monkey,
+#card,
+#pillow,
+#clock,
+#jacket,
+#sandbox {
+  position: absolute;
+  background-color: var(--yellow);
+
+  -webkit-mask-image: var(--img);
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-image: var(--img);
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+
+#room {
+  --img: url(assets/room.png);
+  inset: 0;
+}
+
+#avatar {
+  --img: url(assets/walk/front_walk_1.png);
+  aspect-ratio: 3840 / 2968;
+  height: 450px;
+  left: 800px;
+  top: 600px;
+}
+
+#monkey {
+  --img: url(assets/monkey.png);
+  aspect-ratio: 263 / 300;
+  height: 100px;
+  left: 450px;
+  top: 750px;
+}
+
+#card {
+  --img: url(assets/card.png);
+  aspect-ratio: 133 / 159;
+  height: 90px;
+  left: 1800px;
+  top: 250px;
+}
+
+#pillow {
+  --img: url(assets/pillow.png);
+  aspect-ratio: 359 / 304;
+  height: 120px;
+  left: 1380px;
+  top: 720px;
+}
+
+#clock {
+  --img: url(assets/clock.png);
+  aspect-ratio: 168 / 125;
+  height: 60px;
+  left: 500px;
+  top: 315px;
+}
+
+#jacket {
+  --img: url(assets/jacket.png);
+  aspect-ratio: 197 / 165;
+  height: 90px;
+  left: 1200px;
+  top: 250px;
+}
+
+#sandbox {
+  --img: url(assets/sandbox.png);
+  aspect-ratio: 400 / 283;
+  height: 130px;
+  left: 955px;
+  top: 485px;
+  display: none;
+}
+
+#gloves {
+  position: absolute;
+  background-color: rgba(255, 251, 190, 0.53);
+  mask-image: var(--img);
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  --img: url(assets/glove.png);
+  aspect-ratio: 2066 / 2744;
+  height: 80px;
+  left: 1500px;
+  top: 320px;
+  z-index: 999;
+}
+#textbox {
+  position: absolute;
+  top: 40px;
+  left: 40px;
+  width: 800px;
+  box-sizing: border-box;
+  min-height: 200px;
+  padding: 10px 20px;
+  background-color: var(--blue);
+  border: var(--yellow) dotted 3px;
+  display: none;
+  z-index: 300;
+}
+
+#dialog {
+  font-size: 2rem;
+}
+#archive-button {
+  position: static;
+  display: block;
+  margin-left: auto;
+  font-size: 2rem;
+  background: none;
+  border: none;
+  white-space: nowrap;
+}
+#archive-button:hover {
+  text-decoration: underline;
+}
+
+#archiving-popup {
+  height: 100%;
+  width: 95%;
+  background-color: #fff4b5c9;
+  border: dotted var(--blue) 5px;
+  position: absolute;
+  top: 50px;
+  left: 50px;
+  display: none;
+}
+
+#archiving-obj {
+  padding-top: 10%;
+  height: 70%;
+  display: block;
+  margin-inline: auto;
+}
+
+#archive-over {
+  font-size: 3rem;
+  color: var(--blue);
+  background-color: transparent;
+  border: none;
+  position: absolute;
+  top: 90%;
+  display: none;
+}
+
+#archive-over:hover {
+  text-decoration: underline;
+}
+
+#glove {
+  --img: url(assets/glove.png);
+  height: 40%;
+  position: absolute;
+  top: 600px;
+  left: 1200px;
+
+  touch-action: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  cursor: grab;
+}
+
+#progress-container {
+  width: 80%;
+  border: var(--blue) solid 5px;
+  margin: 0px auto;
+}
+#progress {
+  height: 20px;
+  background-color: var(--blue);
+  width: 0px;
+}
+
+#next-button {
+  font-size: 3rem;
+  color: var(--blue);
+  background: transparent;
+  border: none;
+  position: absolute;
+  top: 90%;
+  right: 5%;
+  display: none;
+}
+
+#next-button:hover {
+  text-decoration: underline;
+}
+
+#start-button {
+  font-size: 3rem;
+  color: var(--yellow);
+  background: transparent;
+  border: none;
+  position: absolute;
+  top: 70%;
+  right: 50%;
+  z-index: 999;
+}
+
+#start-button:hover {
+  text-decoration: underline;
+}
+
+#ending-text {
+  font-size: 2.5rem;
+  margin-left: 50px;
+  display: none;
+}
+
+#end {
+  font-size: 2.5rem;
+  position: absolute;
+  top: 1000px;
+  left: 1300px;
+  display: none;
+}
