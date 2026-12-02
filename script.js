@@ -130,7 +130,7 @@ let start_button = document.querySelector("#start-button");
 function start() {
   textbox.style.display = "block";
   dialog.textContent =
-    "Leaving this room feels like leaving a part of myself behind. College always felt like an abstract idea. Since when did it come so fast?";
+    "Leaving this room feels like leaving a part of myself behind. Getting a job always felt like an abstract idea. Since when did it come so fast?";
 }
 
 archive_button.textContent = "-->";
