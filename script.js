@@ -126,8 +126,9 @@ function close_dialog() {
 // startup logic
 
 let start_button = document.querySelector("#start-button");
-
+let title = document.querySelector("#title");
 function start() {
+  title.style.display = "none";
   textbox.style.display = "block";
   dialog.textContent =
     "Leaving this room feels like leaving a part of myself behind. Getting a job always felt like an abstract idea. Since when did it come so fast?";
