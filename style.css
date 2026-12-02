@@ -251,3 +251,11 @@ body {
   left: 1300px;
   display: none;
 }
+
+#title {
+  font-size: 6rem;
+  letter-spacing: 0.5em;
+  font-family: Doto;
+  font-weight: bold;
+  margin-left: 30px;
+}
