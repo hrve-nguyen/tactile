@@ -127,8 +127,10 @@ function close_dialog() {
 
 let start_button = document.querySelector("#start-button");
 let title = document.querySelector("#title");
+let name = document.querySelector("#name");
 function start() {
   title.style.display = "none";
+  name.style.display = "none";
   textbox.style.display = "block";
   dialog.textContent =
     "Leaving this room feels like leaving a part of myself behind. Getting a job always felt like an abstract idea. Since when did it come so fast?";
@@ -350,7 +352,7 @@ endArchiveButton.addEventListener("click", exitArchive);
 let hands = document.querySelector("#glove");
 let rubTarget = archiveImage;
 const progressFill = document.querySelector("#progress");
-const RUB_SECONDS = 3;
+const RUB_SECONDS = 5;
 
 let dragging = false;
 let handsX = 0,
@@ -496,6 +498,13 @@ function arrived() {
   archive_button.style.display = "block";
   phase = "arrived";
   setState("arrived");
+
+  // reset avatar position
+
+  avatar_x = 800;
+  avatar_y = 600;
+  avatar.style.top = "600px";
+  avatar.style.left = "800px";
 }
 let room = document.querySelector("#room");
 
@@ -536,7 +545,7 @@ function startFuture() {
 
 // sandbox
 
-const TOUCH_SECONDS = 3;
+const TOUCH_SECONDS = 5;
 
 const sandboxObjects = [
   {

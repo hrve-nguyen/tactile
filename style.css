@@ -153,7 +153,7 @@ body {
 }
 
 #archiving-popup {
-  height: 100%;
+  height: 90%;
   width: 95%;
   background-color: #fff4b5c9;
   border: dotted var(--blue) 5px;
@@ -164,13 +164,14 @@ body {
 }
 
 #archiving-obj {
-  padding-top: 10%;
+  padding-top: 7.5%;
   height: 70%;
   display: block;
   margin-inline: auto;
 }
 
-#archive-over {
+#archive-over,
+#next-button {
   font-size: 3rem;
   color: var(--blue);
   background-color: transparent;
@@ -178,6 +179,8 @@ body {
   position: absolute;
   top: 90%;
   display: none;
+  font-weight: bold;
+  left: 10%;
 }
 
 #archive-over:hover {
@@ -201,22 +204,14 @@ body {
   width: 80%;
   border: var(--blue) solid 5px;
   margin: 0px auto;
+  position: absolute;
+  bottom: 130px;
+  left: 10%;
 }
 #progress {
   height: 20px;
   background-color: var(--blue);
   width: 0px;
-}
-
-#next-button {
-  font-size: 3rem;
-  color: var(--blue);
-  background: transparent;
-  border: none;
-  position: absolute;
-  top: 90%;
-  right: 5%;
-  display: none;
 }
 
 #next-button:hover {
@@ -247,7 +242,7 @@ body {
 #end {
   font-size: 2.5rem;
   position: absolute;
-  top: 1000px;
+  top: 900px;
   left: 1300px;
   display: none;
 }
@@ -259,4 +254,12 @@ body {
   font-weight: bold;
   margin-left: 100px;
   margin-top: 130px;
+}
+
+#name {
+  font-size: 1.5em;
+  margin-left: 100px;
+  position: absolute;
+  top: -10px;
+  right: 15px;
 }
