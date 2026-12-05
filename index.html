@@ -19,7 +19,15 @@
       <button id="start-button">--> start</button>
       <p id="ending-text">Objects of the past, your presence lingers.</p>
       <p id="end">The End</p>
-      <p id="name">made by harvey nguyen</p>
+      <p id="remaining">0 of 5</p>
+      <button id="restart">--> restart</button>
+      <span id="name">
+        <p id="made-by">made by</p>
+        <a id="harvey" href="https://harvey-nguyen.com" target="_blank"
+          >harvey nguyen</a
+        >
+      </span>
+
       <div id="background"></div>
       <div id="room"></div>
       <div id="avatar"></div>
@@ -35,7 +43,12 @@
         <button id="archive-button"></button>
       </div>
       <div id="archiving-popup">
-        <img id="archiving-obj" src="assets/monkey.png" />
+        <img
+          id="archiving-obj"
+          class="unselectable"
+          src="assets/monkey.png"
+          draggable="false"
+        />
         <img id="glove" src="assets/glove.png" draggable="false" />
         <button id="archive-over">--> done</button>
         <div id="progress-container"><div id="progress"></div></div>

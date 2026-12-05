@@ -98,6 +98,8 @@ let dialog = document.querySelector("#dialog");
 let popup = document.querySelector("#archiving-popup");
 let archiveImage = document.querySelector("#archiving-obj");
 let gloves = document.querySelector("#gloves");
+let remaining = document.querySelector("#remaining");
+
 function setState(next) {
   curState = next;
 }
@@ -178,13 +180,22 @@ function archive_item() {
     return;
   }
 
+  if (curState === "transitioning") {
+    objIndex++;
+    textbox.style.display = "none";
+    if (objIndex < sandboxObjects.length) startDig();
+    else startEnding();
+    return;
+  }
+
   if (curState === "start") {
     start2();
     return;
   }
 
   if (curState === "findGloves") {
-    dialog.textContent = "Let's look for these gloves";
+    dialog.innerHTML =
+      "Let's look for these gloves <br> <br> hint: use arrow keys";
     archive_button.style.display = "none";
 
     return;
@@ -195,6 +206,7 @@ function archive_item() {
     dialog.style.fontSize = "2rem";
     dialog.textContent = "Now what should we start with?";
     archive_button.style.display = "none";
+    remaining.style.display = "block";
     curState = "walking";
     phase = "walking";
     return;
@@ -337,6 +349,7 @@ function exitArchive() {
   stopRubLoop();
   endArchiveButton.style.display = "none";
   archived_objects += 1;
+  remaining.textContent = `${archived_objects} of 5`;
 
   if (archived_objects === 5) {
     arrived();
@@ -489,6 +502,7 @@ function resetHands() {
 let background = document.querySelector("#background");
 
 function arrived() {
+  remaining.style.display = "none";
   background.style.display = "block";
   textbox.style.display = "block";
   dialog.style.fontSize = "2rem";
@@ -552,16 +566,23 @@ const sandboxObjects = [
     name: "card",
     digDialog:
       "My niece’s card! I wonder how big she’s gotten. If I follow the raised points on the paper, will I be tracing her path of creation?",
+    touchDialog:
+      "From the grooves of the paper to the small tears at the corners, I treasure it all.",
   },
+
   {
     name: "monkey",
     digDialog:
       "My monkey! So much regret in not bringing you with me. Are you as soft as I remember? ",
+    touchDialog:
+      "On every trip, I'd bring him in my backpack, and without fail, we'd always be stopped by TSA...",
   },
   {
     name: "pillow",
     digDialog:
       "Sewn by my mom, my pillow. I’ve had you for as long as I can remember. The holes on the popped seams are big enough to see the stuffing inside. ",
+    touchDialog:
+      "The fabric is slowly deteriorating, but I don't think I'll ever have the heart to replace it",
   },
 ];
 
@@ -636,8 +657,12 @@ function finishStage() {
     setState("digDone");
   } else {
     setState("transitioning");
-    nextButton.textContent = "--> next";
-    nextButton.style.display = "block";
+    dialog.textContent = o.touchDialog;
+    archive_button.textContent = "--> next";
+    archive_button.style.display = "block";
+    textbox.style.display = "block";
+    // nextButton.textContent = "--> next";
+    // nextButton.style.display = "block";
   }
 }
 
@@ -647,6 +672,7 @@ nextButton.addEventListener("click", () => {
   if (objIndex < sandboxObjects.length) startDig();
   else startEnding();
 });
+let restart = document.querySelector("#restart");
 
 let endText = document.querySelector("#ending-text");
 let theEnd = document.querySelector("#end");
@@ -656,6 +682,7 @@ function startEnding() {
   curObject.completed = true;
   endText.style.display = "block";
   theEnd.style.display = "block";
+  restart.style.display = "block";
 }
 
 //preloading all images
@@ -702,3 +729,5 @@ function preloadAll() {
 }
 
 preloadAll();
+
+restart.addEventListener("click", () => location.reload());
